@@ -1,0 +1,423 @@
+/* =========================================================
+   1. 기본 초기화 및 부드러운 스크롤 설정
+   ========================================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+    color: #1e293b;
+    background-color: #f8fafc;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* =========================================================
+   2. 상단 고정 내비게이션 바 & 다크 모드 버튼
+   ========================================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background-color: #0f172a;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-menu a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-menu a:hover {
+    color: #ffffff;
+}
+
+.theme-btn {
+    padding: 8px 16px;
+    border: 1px solid #334155;
+    border-radius: 999px;
+    background-color: #1e293b;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.theme-btn:hover {
+    background-color: #2563eb;
+}
+
+/* =========================================================
+   3. 히어로(Hero) 배너
+   ========================================================= */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 90px 20px;
+    gap: 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.hero-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.hero-subtitle {
+    font-size: 1.1rem;
+    color: #475569;
+    max-width: 600px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-btn:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   4. 공통 본문 컨테이너 및 섹션 스타일
+   ========================================================= */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.section-block {
+    margin-bottom: 72px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 32px;
+    color: #0f172a;
+}
+
+/* =========================================================
+   5. 자기소개(About Me) & 기술 태그
+   ========================================================= */
+.about-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.skill-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.skill-tags li {
+    padding: 6px 14px;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   6. 프로젝트 3단 카드 그리드
+   ========================================================= */
+.card-grid {
+    display: flex;
+    gap: 24px;
+}
+
+.card {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    transform: scale(1.06);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;    
+    transform: scale(1.06);
+}
+
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.card-body p {
+    font-size: 0.95rem;
+    color: #475569;
+    margin-bottom: 16px;
+}
+
+.detail-btn {
+    padding: 8px 16px;
+    background-color: #0f172a;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.detail-btn:hover {
+    background-color: #2563eb;
+}
+
+.card-img-wrap {
+    overflow: hidden; /* 사진이 확대되어도 카드 테두리 밖으로 삐져나가지 않게 자름 */
+    height: 180px;
+}
+
+/* =========================================================
+   7. 문의하기(Contact) 폼 & 에러 메시지 영역
+   ========================================================= */
+.contact-box {
+    max-width: 640px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* 4교시 유효성 검사 때 글자가 채워질 에러 문구 영역 */
+.error-msg {
+    display: block;
+    color: #dc2626;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    min-height: 18px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* =========================================================
+   8. 하단 푸터 & 모달 팝업창
+   ========================================================= */
+.site-footer {
+    text-align: center;
+    padding: 36px 20px;
+    background-color: #0f172a;
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.top-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-box {
+    background-color: #ffffff;
+    color: #1e293b;
+    padding: 32px;
+    border-radius: 16px;
+    max-width: 480px;
+    width: 90%;
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h3 {
+    margin-bottom: 12px;
+}
+
+.modal-box p {
+    margin-bottom: 24px;
+    color: #475569;
+}
+
+/* =========================================================
+   9. 다크 모드(Dark Mode) 통합 스타일
+   ========================================================= */
+body.dark-mode {
+    background-color: #0b1120;
+    color: #e2e8f0;
+}
+
+body.dark-mode .hero-section {
+    background-color: #0f172a;
+    border-bottom-color: #1e293b;
+}
+
+body.dark-mode .hero-title,
+body.dark-mode .section-title,
+body.dark-mode .card-body h3 {
+    color: #f8fafc;
+}
+
+body.dark-mode .hero-subtitle,
+body.dark-mode .card-body p {
+    color: #94a3b8;
+}
+
+body.dark-mode .about-box,
+body.dark-mode .card,
+body.dark-mode .contact-box,
+body.dark-mode .modal-box {
+    background-color: #1e293b;
+    border-color: #334155;
+    color: #f1f5f9;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background-color: #0f172a;
+    border-color: #334155;
+    color: #ffffff;
+}
+
+/* =========================================================
+   10. 모바일 반응형 미디어 쿼리 (768px 이하)
+   ========================================================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 14px;
+        padding: 16px 20px;
+    }
+
+    .nav-menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero-title {
+        font-size: 1.65rem;
+    }
+
+    .card-grid {
+        flex-direction: column;
+    }
+}

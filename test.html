@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문의하기 Form</title>
+</head>
+<body>
+
+    <h1>Contact Me</h1>
+
+    <form action="/submit" method="POST">
+
+        <!-- 이름 입력 -->
+        <label for="name">이름</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="이름을 입력하세요"
+            required
+        >
+
+        <br><br>
+
+        <!-- 이메일 입력 -->
+        <label for="email">이메일</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="example@email.com"
+            required
+        >
+
+        <br><br>
+
+        <!-- 비밀번호 입력 -->
+        <label for="password">비밀번호</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="비밀번호 입력"
+            required
+        >
+
+        <br><br>
+
+        <!-- 문의 유형 선택 -->
+        <label for="category">문의 유형</label>
+        <select id="category" name="category">
+            <option value="">선택하세요</option>
+            <option value="project">프로젝트 의뢰</option>
+            <option value="collaboration">협업 문의</option>
+            <option value="other">기타 문의</option>
+        </select>
+
+        <br><br>
+
+        <!-- 문의 내용 -->
+        <label for="message">문의 내용</label>
+        <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="문의 내용을 입력하세요"
+            required
+        ></textarea>
+
+        <br><br>
+
+        <!-- 개인정보 동의 -->
+        <input
+            type="checkbox"
+            id="agree"
+            name="agree"
+            required
+        >
+        <label for="agree">개인정보 수집에 동의합니다.</label>
+
+        <br><br>
+
+        <!-- 제출 버튼 -->
+        <button type="submit">문의하기</button>
+        <button type="reset">초기화</button>
+
+    </form>
+
+</body>
+</html>
